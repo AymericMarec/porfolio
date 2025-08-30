@@ -1,0 +1,594 @@
+/* Container principal */
+.carouselContainer {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background animé - même style que la page principale */
+.animatedBackground {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(135deg, #000000 0%, #0a0a0a 25%, #0f0f23 50%, #1a1a2e 75%, #000000 100%);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.animatedBackground::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(34, 197, 94, 0.04) 0%, transparent 50%);
+  animation: nebulaShift 40s ease-in-out infinite;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+@keyframes nebulaShift {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.05) rotate(0.5deg);
+    opacity: 0.6;
+  }
+}
+
+/* Ciel étoilé */
+.starryNight {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 2;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: twinkle 4s ease-in-out infinite;
+  will-change: transform, opacity;
+  box-shadow: 
+    0 0 4px rgba(255, 255, 255, 0.8),
+    0 0 8px rgba(255, 255, 255, 0.4),
+    0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Boutons de navigation compacts */
+.navButton {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 38px;
+  background: rgba(20, 24, 40, 0.18);
+  border: none;
+  color: #b6c6e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  opacity: 0.85;
+  box-shadow: 0 2px 12px 0 rgba(60,80,180,0.08);
+}
+
+.navButton:hover:not(:disabled) {
+  opacity: 1;
+  background: rgba(40, 60, 120, 0.22);
+  color: #fff;
+}
+
+.navButton:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.topButton {
+  top: 18px;
+}
+
+.bottomButton {
+  bottom: 18px;
+}
+
+/* Pagination + Home horizontal */
+.paginationRow {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+  z-index: 10;
+}
+
+/* Container pour pagination et bouton home */
+.navigationContainer {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 10;
+}
+
+/* Pagination à droite */
+.pagination {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Bouton Home */
+.homeButton {
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  font-size: 1.2rem;
+}
+
+.homeButton:hover {
+  background: rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 1);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.paginationDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.13);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.paginationDot.active {
+  background: #4f8cff;
+  border-color: #a5b4fc;
+  box-shadow: 0 0 10px #4f8cff44;
+}
+
+/* Container de la carte */
+.cardContainer {
+  position: relative;
+  z-index: 5;
+  max-width: 1200px;
+  width: 90%;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Carte principale */
+.card {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(59, 130, 246, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: cardAppear 0.4s ease-out;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+}
+
+.card.transitioning {
+  transform: scale(0.95);
+  opacity: 0.7;
+}
+
+/* Animations de swipe rapides */
+.card.swipeleft {
+  animation: swipeLeft 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card.swiperight {
+  animation: swipeRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes swipeLeft {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeRight {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(59, 130, 246, 0.2);
+}
+
+/* Image de la carte - maintenant à gauche */
+.cardImage {
+  position: relative;
+  overflow: hidden;
+  animation: imageSlideIn 0.4s ease-out 0.1s both;
+}
+
+@keyframes imageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  border-right: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.imageIcon {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.imagePlaceholder p {
+  font-size: 1.125rem;
+  color: #9ca3af;
+  margin: 0;
+}
+
+/* Contenu de la carte */
+.cardContent {
+  padding: 3rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: contentSlideIn 0.4s ease-out 0.2s both;
+}
+
+@keyframes contentSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Titre effet moderne */
+.cardTitle {
+  font-family: 'Inter', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  font-size: 2.7rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  color: #eaf1ff;
+  text-shadow: 0 2px 16px #4f8cff44, 0 1px 0 #1a1a2e;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  opacity: 0;
+  animation: titleFadeIn 0.7s cubic-bezier(.4,0,.2,1) 0.2s forwards;
+}
+@keyframes titleFadeIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.cardTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  border-radius: 2px;
+  animation: titleUnderline 0.6s ease-out 0.5s both;
+}
+
+@keyframes titleUnderline {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 60px;
+    opacity: 1;
+  }
+}
+
+.cardDescription {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  color: #d1d5db;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  animation: descriptionSlideIn 0.4s ease-out 0.4s both;
+}
+
+@keyframes descriptionSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* CTA effet glassmorphism */
+.cardCTA {
+  background: rgba(60, 80, 180, 0.18);
+  color: #eaf1ff;
+  border: none;
+  padding: 1.1rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 18px 0 rgba(60,80,180,0.13);
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 1.2rem;
+}
+.cardCTA:hover {
+  background: rgba(79, 140, 255, 0.22);
+  color: #fff;
+  box-shadow: 0 8px 32px 0 #4f8cff33;
+}
+
+@keyframes ctaSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    max-height: 80vh;
+  }
+
+  .cardImage {
+    height: 300px;
+  }
+
+  .imagePlaceholder {
+    border-right: none;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+  }
+
+  .pagination {
+    gap: 10px;
+  }
+
+  .navigationContainer {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .carouselContainer {
+    padding: 0 10px;
+  }
+
+  .navButton {
+    width: 200px;
+    height: 35px;
+    font-size: 0.9rem;
+  }
+
+  .homeButton {
+    width: 45px;
+    height: 45px;
+    font-size: 1.1rem;
+  }
+
+  .pagination {
+    gap: 8px;
+  }
+
+  .paginationDot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .cardTitle {
+    font-size: 2.5rem;
+  }
+
+  .cardDescription {
+    font-size: 1.125rem;
+  }
+
+  .cardContent {
+    padding: 2rem;
+  }
+
+  .cardImage {
+    height: 250px;
+  }
+
+  .imageIcon {
+    font-size: 3rem;
+  }
+
+  .cardCTA {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.125rem;
+  }
+
+  .navigationContainer {
+    right: 15px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carouselContainer {
+    padding: 0 5px;
+  }
+
+  .navButton {
+    width: 180px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+
+  .homeButton {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .pagination {
+    gap: 6px;
+  }
+
+  .paginationDot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .cardContainer {
+    width: 95%;
+  }
+
+  .cardContent {
+    padding: 1.5rem;
+  }
+
+  .cardTitle {
+    font-size: 2rem;
+  }
+
+  .cardCTA {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+
+  .navigationContainer {
+    right: 10px;
+    gap: 10px;
+  }
+
+  .cardImage {
+    height: 200px;
+  }
+
+  .imageIcon {
+    font-size: 2.5rem;
+  }
+} 

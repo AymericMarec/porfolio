@@ -1,0 +1,497 @@
+/* Fond principal - Ciel nocturne plus sombre */
+.animatedBackground {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(135deg, #000000 0%, #0a0a0a 25%, #0f0f23 50%, #1a1a2e 75%, #000000 100%);
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Effet de nébulosité subtile */
+.animatedBackground::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(34, 197, 94, 0.04) 0%, transparent 50%);
+  animation: nebulaShift 40s ease-in-out infinite;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+@keyframes nebulaShift {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.05) rotate(0.5deg);
+    opacity: 0.6;
+  }
+}
+
+/* Ciel étoilé */
+.starryNight {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 2;
+}
+
+.star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: twinkle 4s ease-in-out infinite;
+  will-change: transform, opacity;
+  box-shadow: 
+    0 0 4px rgba(255, 255, 255, 0.8),
+    0 0 8px rgba(255, 255, 255, 0.4),
+    0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Lignes d'énergie subtiles */
+.energyLines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 3;
+}
+
+.energyLine {
+  position: absolute;
+  width: 0.5px;
+  background: linear-gradient(to bottom, 
+    transparent 0%, 
+    rgba(59, 130, 246, 0.1) 20%, 
+    rgba(96, 165, 250, 0.2) 50%, 
+    rgba(59, 130, 246, 0.1) 80%, 
+    transparent 100%);
+  animation: energyFlow 10s ease-in-out infinite;
+  will-change: transform, opacity;
+  box-shadow: 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+@keyframes energyFlow {
+  0% {
+    transform: translateY(-100vh) scaleY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.2;
+    transform: translateY(-80vh) scaleY(1);
+  }
+  80% {
+    opacity: 0.2;
+    transform: translateY(80vh) scaleY(1);
+  }
+  100% {
+    transform: translateY(100vh) scaleY(0);
+    opacity: 0;
+  }
+}
+
+/* Animation de typing propre */
+.typingContainer {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.typingText {
+  display: inline-block;
+}
+
+.typingCursor {
+  display: inline-block;
+  color: #3b82f6;
+  animation: blinkCaret 1s step-end infinite;
+  font-weight: 300;
+  margin-left: 2px;
+}
+
+@keyframes blinkCaret {
+  from, to {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Effet de glow étoilé */
+.glow {
+  text-shadow: 
+    0 0 15px rgba(59, 130, 246, 0.4),
+    0 0 30px rgba(59, 130, 246, 0.2),
+    0 0 45px rgba(59, 130, 246, 0.1);
+}
+
+/* Animation d'apparition */
+.fadeIn {
+  animation: fadeInUp 1.5s ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Styles pour le contenu principal */
+.mainContainer {
+  height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.contentContainer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 0 1rem;
+  scroll-snap-align: start;
+}
+
+.textContainer {
+  text-align: center;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.titleContainer {
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 3.75rem;
+  line-height: 1;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: #60a5fa;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Section École */
+.schoolSection {
+  position: relative;
+  z-index: 5;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  scroll-snap-align: start;
+}
+
+.schoolContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  width: 100%;
+}
+
+.schoolImage {
+  position: relative;
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  font-size: 4rem;
+  border: 2px dashed rgba(96, 165, 250, 0.3);
+}
+
+.imagePlaceholder p {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #9ca3af;
+}
+
+.schoolContent {
+  color: #ffffff;
+}
+
+.schoolTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.schoolDescription {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  color: #d1d5db;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.schoolCTA {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.schoolCTA:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Section Expériences Professionnelles */
+.experienceSection {
+  position: relative;
+  z-index: 5;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  scroll-snap-align: start;
+}
+
+.experienceContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  width: 100%;
+}
+
+.experienceContent {
+  color: #ffffff;
+}
+
+.experienceTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.experienceDescription {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  color: #d1d5db;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.experienceCTA {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.experienceCTA:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+.experienceImage {
+  position: relative;
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Section Projets Web */
+.projectsSection {
+  position: relative;
+  z-index: 5;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  scroll-snap-align: start;
+}
+
+.projectsContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  width: 100%;
+}
+
+.projectsImage {
+  position: relative;
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.projectsContent {
+  color: #ffffff;
+}
+
+.projectsTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.projectsDescription {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  color: #d1d5db;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.projectsCTA {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: #ffffff;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.projectsCTA:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .title {
+    font-size: 6rem;
+  }
+  
+  .subtitle {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .schoolTitle,
+  .experienceTitle,
+  .projectsTitle {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .title {
+    font-size: 8rem;
+  }
+
+  .schoolContainer,
+  .experienceContainer,
+  .projectsContainer {
+    gap: 6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .schoolContainer,
+  .experienceContainer,
+  .projectsContainer {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .schoolImage,
+  .experienceImage,
+  .projectsImage {
+    height: 300px;
+  }
+
+  .schoolTitle,
+  .experienceTitle,
+  .projectsTitle {
+    font-size: 2rem;
+  }
+} 
